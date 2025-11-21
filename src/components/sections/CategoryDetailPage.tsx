@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Navigation } from "../layout/Navigation";
 import { useFormPopup } from "../../hooks/useFormPopup";
-import { useNavigate } from "react-router-dom";
 import FormPopup from "../ui/FormPopup";
 
 interface Product {
@@ -13,7 +12,6 @@ interface Product {
 
 const CategoryDetailPage: React.FC = () => {
   const { openPopup } = useFormPopup();
-  const navigate = useNavigate();
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
@@ -166,29 +164,31 @@ const CategoryDetailPage: React.FC = () => {
 
       <FormPopup />
 
-      <style jsx>{`
-        @keyframes fadeInUp {
-          from {
-            opacity: 0;
-            transform: translateY(30px);
+      <style dangerouslySetInnerHTML={{
+        __html: `
+          @keyframes fadeInUp {
+            from {
+              opacity: 0;
+              transform: translateY(30px);
+            }
+            to {
+              opacity: 1;
+              transform: translateY(0);
+            }
           }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
 
-        @keyframes modalFadeIn {
-          from {
-            opacity: 0;
-            transform: scale(0.9);
+          @keyframes modalFadeIn {
+            from {
+              opacity: 0;
+              transform: scale(0.9);
+            }
+            to {
+              opacity: 1;
+              transform: scale(1);
+            }
           }
-          to {
-            opacity: 1;
-            transform: scale(1);
-          }
-        }
-      `}</style>
+        `
+      }} />
     </div>
   );
 };

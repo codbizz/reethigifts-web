@@ -5,9 +5,6 @@ import FormPopup from "../ui/FormPopup";
 import Footer from "./Footer";
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation as SwiperNavigation, Pagination } from 'swiper/modules';
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/pagination';
 
 interface Product {
   id: number;
@@ -376,48 +373,50 @@ const GiftsPage: React.FC = () => {
       <Footer />
       <FormPopup />
 
-      <style jsx>{`
-        @keyframes fadeInUp {
-          from {
-            opacity: 0;
-            transform: translateY(30px);
+      <style dangerouslySetInnerHTML={{
+        __html: `
+          @keyframes fadeInUp {
+            from {
+              opacity: 0;
+              transform: translateY(30px);
+            }
+            to {
+              opacity: 1;
+              transform: translateY(0);
+            }
           }
-          to {
+
+          @keyframes modalFadeIn {
+            from {
+              opacity: 0;
+              transform: scale(0.9);
+            }
+            to {
+              opacity: 1;
+              transform: scale(1);
+            }
+          }
+
+          .category-swiper .swiper-pagination {
+            bottom: -40px;
+          }
+
+          .swiper-pagination-bullet-custom {
+            width: 8px;
+            height: 8px;
+            background: #d1d5db;
             opacity: 1;
-            transform: translateY(0);
+            margin: 0 4px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
           }
-        }
 
-        @keyframes modalFadeIn {
-          from {
-            opacity: 0;
-            transform: scale(0.9);
+          .swiper-pagination-bullet-active-custom {
+            background: #587A33;
+            transform: scale(1.2);
           }
-          to {
-            opacity: 1;
-            transform: scale(1);
-          }
-        }
-
-        .category-swiper .swiper-pagination {
-          bottom: -40px;
-        }
-
-        .swiper-pagination-bullet-custom {
-          width: 8px;
-          height: 8px;
-          background: #d1d5db;
-          opacity: 1;
-          margin: 0 4px;
-          border-radius: 50%;
-          transition: all 0.3s ease;
-        }
-
-        .swiper-pagination-bullet-active-custom {
-          background: #587A33;
-          transform: scale(1.2);
-        }
-      `}</style>
+        `
+      }} />
     </div>
   );
 };
