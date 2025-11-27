@@ -6,12 +6,7 @@ import Footer from "./Footer";
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation as SwiperNavigation, Pagination } from 'swiper/modules';
 
-interface Product {
-  id: number;
-  image: string;
-  alt: string;
-  category: string;
-}
+import { allProducts, type Product } from "../../data/products";
 
 interface Category {
   id: string;
@@ -22,38 +17,9 @@ interface Category {
 
 const GiftsPage: React.FC = () => {
   const { openPopup } = useFormPopup();
-  const [selectedCategory, setSelectedCategory] = useState("all");
-  const [selectedSubcategory, setSelectedSubcategory] = useState<string | null>(null);
-  const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
-  const getCategoryIcon = (categoryId: string) => {
-    const icons: { [key: string]: string } = {
-      all: "🎁",
-      apparel: "👕",
-      tech: "📱",
-      drinkware: "☕",
-      office: "📝",
-      joining: "🎒",
-      utility: "🔧",
-      seasonal: "🎄",
-      anniversary: "🏆",
-      awards: "🥇",
-      eco: "🌱"
-    };
-    return icons[categoryId] || "🎁";
-  };
-
+  // Define categories first to use in state initialization
   const categories: Category[] = [
-    {
-      id: "all",
-      name: "All Categories",
-      description: "Complete collection of corporate gifts",
-      items: []
-    },
     {
       id: "apparel",
       name: "Apparel & Wearables",
@@ -62,9 +28,9 @@ const GiftsPage: React.FC = () => {
     },
     {
       id: "tech",
-      name: "Mobile & Tech",
+      name: "Mobile & Tech Accessories",
       description: "Phone accessories & tech gadgets",
-      items: ["Phone Grips", "Phone Covers", "Wireless Chargers", "Power Banks", "Earbuds", "USB Cables"]
+      items: ["Phone Grip", "Phone Cover", "Wireless Charger", "Power Bank", "Earbuds", "USB Cables", "Smart Watch Bands"]
     },
     {
       id: "drinkware",
@@ -74,13 +40,13 @@ const GiftsPage: React.FC = () => {
     },
     {
       id: "office",
-      name: "Office Supplies",
+      name: "Office Supplies & Stationery",
       description: "Stationery & office essentials",
       items: ["Diaries", "Notebooks", "Pens", "Desk Organisers", "Sticky Notes", "USB Drives", "Calendars"]
     },
     {
       id: "joining",
-      name: "Welcome Kits",
+      name: "Joining Kits / Welcome Kits",
       description: "Employee onboarding packages",
       items: ["Employee Welcome Kits", "Onboarding Bags", "Gift Boxes for New Employees"]
     },
@@ -88,62 +54,65 @@ const GiftsPage: React.FC = () => {
       id: "utility",
       name: "Utility Gifts",
       description: "Practical everyday items",
-      items: ["Pen Drives", "Water Bottles", "Travel Accessories", "Keychains", "Umbrellas", "Power Banks"]
+      items: ["Travel Accessories", "Keychains", "Umbrellas"]
     },
     {
       id: "seasonal",
-      name: "Festive Specials",
+      name: "Seasonal & Special Occasion Gifts",
       description: "Holiday & seasonal gifts",
-      items: ["Candles", "Calendars", "Hampers", "Gift Bags", "Christmas Gifts", "Corporate Santa Kits"]
+      items: ["Christmas Special", "New Year Gifts"]
     },
     {
       id: "anniversary",
-      name: "Anniversary Gifts",
+      name: "Company Anniversary Gifts",
       description: "Corporate milestone gifts",
-      items: ["Customised Awards", "Engraved Metal Pens", "Premium Clocks", "Milestone Frames", "Conference Kits"]
+      items: ["Customised Awards", "Engraved Metal Pens", "Desk Name Plates", "Premium Clocks", "Milestone Frames"]
+    },
+    {
+      id: "event",
+      name: "Event / Conference Gifts",
+      description: "Conference kits & lanyards",
+      items: ["Conference Kits", "Lanyard Packs"]
     },
     {
       id: "awards",
-      name: "Award Ceremony",
+      name: "Award Ceremony Gifts",
       description: "Recognition & achievement gifts",
       items: ["Crystal Trophies", "Wooden Awards", "Badge Sets"]
     },
     {
       id: "eco",
-      name: "Eco-friendly",
+      name: "Eco-friendly Gifts",
       description: "Sustainable gift options",
-      items: ["Seed Paper Notebooks", "Bamboo Pens", "Plantable Items", "Eco Stationery", "Recycled Products"]
+      items: ["Seed Paper Notebooks", "Bamboo Pens", "Plantable Greeting Cards", "Bamboo Bottles", "Coconut-Shell Mugs"]
     }
   ];
 
-  const allProducts: Product[] = [
-    // Joining Kits
-    { id: 1, image: "/images/JoiningKitNew4.png", alt: "Premium Welcome Kit", category: "joining" },
-    { id: 2, image: "/images/joiningKits1.png", alt: "Employee Starter Pack", category: "joining" },
-    { id: 3, image: "/images/JoiningKitNew3.png", alt: "Corporate Welcome Set", category: "joining" },
-    { id: 4, image: "/images/JoiningKitNew5.png", alt: "New Hire Gift Box", category: "joining" },
-    
-    // Bespoke/Premium
-    { id: 5, image: "/images/bspok1.png", alt: "Premium Gift Hamper", category: "seasonal" },
-    { id: 6, image: "/images/bspok2.png", alt: "Executive Gift Set", category: "anniversary" },
-    { id: 7, image: "/images/bspok3.png", alt: "Luxury Corporate Gift", category: "seasonal" },
-    { id: 8, image: "/images/bsopk4.png", alt: "Custom Gift Collection", category: "anniversary" },
-    
-    // Utility & Decor
-    { id: 9, image: "/images/U&D1.jpg", alt: "Office Utility Set", category: "utility" },
-    { id: 10, image: "/images/U&D2.jpg", alt: "Desk Accessories", category: "office" },
-    { id: 11, image: "/images/decor3.png", alt: "Corporate Decor Items", category: "utility" },
-    { id: 12, image: "/images/U&D3.jpg", alt: "Premium Office Supplies", category: "office" },
-  ];
+  const [selectedCategory, setSelectedCategory] = useState(categories[0].id);
+  const [selectedSubcategory, setSelectedSubcategory] = useState<string | null>(categories[0].items[0]);
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
-  const filteredProducts = selectedCategory === "all" 
-    ? allProducts 
-    : allProducts.filter(product => product.category === selectedCategory);
-
-  // Reset subcategory when category changes
   useEffect(() => {
-    setSelectedSubcategory(null);
+    window.scrollTo(0, 0);
+  }, []);
+
+  // Update subcategory when category changes
+  useEffect(() => {
+    const category = categories.find(c => c.id === selectedCategory);
+    if (category && category.items.length > 0) {
+      setSelectedSubcategory(category.items[0]);
+    } else {
+      setSelectedSubcategory(null);
+    }
   }, [selectedCategory]);
+
+  const filteredProducts: Product[] = allProducts.filter(product => {
+    const categoryMatch = product.category === selectedCategory;
+    const subcategoryMatch = selectedSubcategory
+      ? product.subcategory === selectedSubcategory
+      : true;
+    return categoryMatch && subcategoryMatch;
+  });
 
   const selectedCategoryData = categories.find(cat => cat.id === selectedCategory);
 
@@ -153,6 +122,12 @@ const GiftsPage: React.FC = () => {
 
   const closeModal = () => {
     setSelectedImage(null);
+  };
+
+  // Helper to get a representative image for a category
+  const getCategoryImage = (categoryId: string) => {
+    const product = allProducts.find(p => p.category === categoryId);
+    return product ? product.image : "/images/placeholder.jpg";
   };
 
   return (
@@ -170,7 +145,7 @@ const GiftsPage: React.FC = () => {
               Premium Corporate Gifts
             </h1>
             <p className="text-xl text-white/90 font-light max-w-3xl mx-auto">
-              Discover our extensive collection of high-quality corporate gifts, 
+              Discover our extensive collection of high-quality corporate gifts,
               perfect for employee recognition, client appreciation, and brand promotion
             </p>
           </div>
@@ -215,24 +190,26 @@ const GiftsPage: React.FC = () => {
                 <SwiperSlide key={category.id}>
                   <button
                     onClick={() => setSelectedCategory(category.id)}
-                    className={`w-full h-40 p-4 rounded-lg text-center transition-all duration-300 flex flex-col justify-center ${
-                      selectedCategory === category.id
-                        ? "bg-[#587A33] text-white shadow-lg transform scale-105"
-                        : "bg-white text-gray-700 hover:bg-gray-100 shadow-md hover:shadow-lg"
-                    }`}
+                    className={`w-full h-48 rounded-xl overflow-hidden relative group transition-all duration-300 ${selectedCategory === category.id
+                      ? "ring-4 ring-[#587A33] shadow-xl transform scale-105"
+                      : "hover:shadow-lg hover:scale-105"
+                      }`}
                   >
-                    <div className="w-16 h-16 mx-auto mb-3 rounded-full bg-gray-200 flex items-center justify-center">
-                      <span className="text-2xl">{getCategoryIcon(category.id)}</span>
+                    <img
+                      src={getCategoryImage(category.id)}
+                      alt={category.name}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-4 text-left">
+                      <h3 className="font-bold text-white text-sm md:text-base leading-tight">
+                        {category.name}
+                      </h3>
                     </div>
-                    <h3 className="font-semibold mb-2 text-sm">{category.name}</h3>
-                    <p className={`text-xs ${selectedCategory === category.id ? 'text-white/80' : 'text-gray-600'}`}>
-                      {category.description}
-                    </p>
                   </button>
                 </SwiperSlide>
               ))}
             </Swiper>
-            
+
             {/* Custom Navigation Buttons */}
             <button className="swiper-button-prev-custom absolute left-0 top-1/2 -translate-y-1/2 z-10 w-12 h-12 bg-[#587A33] rounded-full shadow-lg flex items-center justify-center text-white hover:bg-[#4a6b2a] transition-colors">
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -249,7 +226,7 @@ const GiftsPage: React.FC = () => {
       </div>
 
       {/* Selected Category Details */}
-      {selectedCategoryData && selectedCategory !== "all" && (
+      {selectedCategoryData && (
         <div className="bg-white py-8 border-b">
           <div className="max-w-7xl mx-auto px-4 md:px-12">
             <div className="text-center">
@@ -260,12 +237,11 @@ const GiftsPage: React.FC = () => {
                   {selectedCategoryData.items.map((item, index) => (
                     <button
                       key={index}
-                      onClick={() => setSelectedSubcategory(selectedSubcategory === item ? null : item)}
-                      className={`px-3 py-1 rounded-full text-sm transition-colors ${
-                        selectedSubcategory === item
-                          ? 'bg-[#587A33] text-white'
-                          : 'bg-[#587A33]/10 text-[#587A33] hover:bg-[#587A33]/20'
-                      }`}
+                      onClick={() => setSelectedSubcategory(item)}
+                      className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${selectedSubcategory === item
+                        ? 'bg-[#587A33] text-white shadow-md transform scale-105'
+                        : 'bg-gray-100 text-gray-600 hover:bg-gray-200 hover:text-gray-800'
+                        }`}
                     >
                       {item}
                     </button>
@@ -284,7 +260,7 @@ const GiftsPage: React.FC = () => {
             <>
               <div className="text-center mb-12">
                 <h2 className="text-2xl font-bold text-gray-800 mb-4">
-                  {selectedCategory === "all" ? "All Products" : `${selectedCategoryData?.name} Collection`}
+                  {selectedSubcategory ? `${selectedSubcategory} Collection` : `${selectedCategoryData?.name} Collection`}
                 </h2>
                 <p className="text-gray-600">
                   {filteredProducts.length} product{filteredProducts.length !== 1 ? 's' : ''} available
@@ -298,7 +274,7 @@ const GiftsPage: React.FC = () => {
                     className="group cursor-pointer"
                     onClick={() => handleImageClick(product.image)}
                     style={{
-                      animation: `fadeInUp 0.6s ease-out ${index * 0.1}s both`
+                      animation: `fadeInUp 0.6s ease-out ${index * 0.05}s both`
                     }}
                   >
                     <div className="relative overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition-all duration-500 bg-white border border-gray-100">
@@ -314,11 +290,11 @@ const GiftsPage: React.FC = () => {
                         />
                       </div>
                       <div className="p-4">
-                        <h3 className="font-semibold text-gray-800 group-hover:text-[#587A33] transition-colors">
+                        <h3 className="font-semibold text-gray-800 group-hover:text-[#587A33] transition-colors truncate">
                           {product.alt}
                         </h3>
                         <p className="text-sm text-gray-600 mt-1">
-                          {categories.find(cat => cat.id === product.category)?.name}
+                          {product.subcategory || categories.find(cat => cat.id === product.category)?.name}
                         </p>
                       </div>
                     </div>
@@ -329,7 +305,7 @@ const GiftsPage: React.FC = () => {
           ) : (
             <div className="text-center py-16">
               <h3 className="text-xl font-semibold text-gray-600 mb-4">No products found</h3>
-              <p className="text-gray-500">Try selecting a different category</p>
+              <p className="text-gray-500">Try selecting a different category or subcategory</p>
             </div>
           )}
 
@@ -347,7 +323,7 @@ const GiftsPage: React.FC = () => {
 
       {/* Image Modal */}
       {selectedImage && (
-        <div 
+        <div
           className="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 p-4"
           onClick={closeModal}
         >
