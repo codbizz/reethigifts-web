@@ -55,8 +55,15 @@ const subcategoryMapping = {
     'Travel acc': 'Travel Accessories',
     'Keychains': 'Keychains',
     'Umbrellas': 'Umbrellas',
+    'Christmas-themed Mugs': 'Christmas Special',
+    'Cookie Tins  Bakery Hampers': 'Christmas Special',
+    'Hampers': 'Christmas Special',
+    'Santa GiftBox': 'Christmas Special',
+    'candles': 'Christmas Special',
+    'chocolate hamper': 'Christmas Special',
     'Christmas Special': 'Christmas Special',
-    'New Year & Christmas Special': 'New Year Gifts',
+    'New Year & Christmas Special': 'Christmas Special', // Default parent to Christmas if not matched above
+    'New Year Gifts': 'New Year Gifts',
     'Customised Awards Trophies': 'Customised Awards',
     'Premium Clocks': 'Premium Clocks',
     'Milestone Frames': 'Milestone Frames',
@@ -134,13 +141,38 @@ function scanDir(dir) {
                 const { category, subcategory } = getCategoryAndSubcategory(filePath);
                 if (category !== 'other') {
                     const relativePath = path.relative('public', filePath);
+                    const productId = idCounter++;
                     output.push({
-                        id: idCounter++,
+                        id: productId,
                         image: '/' + relativePath.replace(/\\/g, '/'),
-                        alt: path.basename(file, path.extname(file)).replace(/_/g, ' '),
+                        alt: `RG-${String(productId).padStart(4, '0')}`,
                         category: category,
                         subcategory: subcategory // Add subcategory field
                     });
+
+                    // Duplicate Calendars and Diaries to New Year Gifts
+                    if (['Calendars', 'Diaries', 'Notebooks'].includes(subcategory)) {
+                        const newId = idCounter++;
+                        output.push({
+                            id: newId,
+                            image: '/' + relativePath.replace(/\\/g, '/'),
+                            alt: `RG-${String(newId).padStart(4, '0')}`,
+                            category: 'seasonal',
+                            subcategory: 'New Year Gifts'
+                        });
+                    }
+
+                    // Duplicate Hampers to New Year Gifts
+                    if (['Hampers', 'chocolate hamper'].includes(subcategory)) {
+                        const newId = idCounter++;
+                        output.push({
+                            id: newId,
+                            image: '/' + relativePath.replace(/\\/g, '/'),
+                            alt: `RG-${String(newId).padStart(4, '0')}`,
+                            category: 'seasonal',
+                            subcategory: 'New Year Gifts'
+                        });
+                    }
                 }
             }
         }

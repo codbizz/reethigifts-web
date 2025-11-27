@@ -1,5 +1,3 @@
-
-
 /* Import Google Fonts for Navigation */
 @import url("https://fonts.googleapis.com/css2?family=Roboto:wght@200;300;400;500;700&display=swap");
 
@@ -189,11 +187,11 @@ button {
   padding: 0.5rem;
 }
 
-.space-x-2 > * + * {
+.space-x-2>*+* {
   margin-left: 0.5rem;
 }
 
-.space-y-4 > * + * {
+.space-y-4>*+* {
   margin-top: 1rem;
 }
 
@@ -471,7 +469,8 @@ button {
   font-size: 80px;
   font-style: normal;
   font-weight: 400;
-  line-height: 106%; /* 84.8px */
+  line-height: 106%;
+  /* 84.8px */
 }
 
 .hero-subtitle {
@@ -493,7 +492,7 @@ button {
   position: relative;
   overflow: hidden;
   list-style: none;
-  padding: 0;
+  padding: 1rem;
   z-index: 1;
   display: block;
 }
@@ -527,17 +526,17 @@ button {
   background: #587A33;
 }
 
-.swiper-horizontal > .swiper-wrapper {
+.swiper-horizontal>.swiper-wrapper {
   flex-direction: row;
 }
 
-.swiper-css-mode > .swiper-wrapper {
+.swiper-css-mode>.swiper-wrapper {
   overflow: auto;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
 
-.swiper-css-mode > .swiper-wrapper::-webkit-scrollbar {
+.swiper-css-mode>.swiper-wrapper::-webkit-scrollbar {
   display: none;
 }
 
@@ -550,7 +549,8 @@ button {
     font-size: 36px;
     font-style: normal;
     font-weight: 400;
-    line-height: 106%; /* 38.16px */
+    line-height: 106%;
+    /* 38.16px */
   }
 
   .hero-subtitle {
